@@ -251,7 +251,7 @@
             <img src="rani.jpeg"
                  alt="Foto Kamu 1"
                  loading="lazy"
-                 onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='foto1.jpg';}else{this.src='https://placehold.co/800x600/FCE7F3/A66368?text=Foto+1';}"
+                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='rani.jpg';}else{this.src='https://placehold.co/800x600/FCE7F3/A66368?text=Foto+1';}"
                  class="gallery-img w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
           </div>
           <div class="mt-4 px-1 text-center">
@@ -267,7 +267,7 @@
             <img src="rani3.jpeg"
                  alt="Foto Kamu 2"
                  loading="lazy"
-                 onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='foto2.jpg';}else{this.src='https://placehold.co/800x600/FEF3C7/A66368?text=Foto+2';}"
+                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='rani3.jpg';}else{this.src='https://placehold.co/800x600/FEF3C7/A66368?text=Foto+2';}"
                  class="gallery-img w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
           </div>
           <div class="mt-4 px-1 text-center">
@@ -283,7 +283,7 @@
             <img src="rani9.jpeg"
                  alt="Foto Kamu 3"
                  loading="lazy"
-                 onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='foto3.jpg';}else{this.src='https://placehold.co/800x600/FDE2E8/A66368?text=Foto+3';}"
+                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='rani9.jpg';}else{this.src='https://placehold.co/800x600/FDE2E8/A66368?text=Foto+3';}"
                  class="gallery-img w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
           </div>
           <div class="mt-4 px-1 text-center">
@@ -299,7 +299,7 @@
             <img src="rani6.jpeg"
                  alt="Foto Kamu 4"
                  loading="lazy"
-                 onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='foto4.jpg';}else{this.src='https://placehold.co/800x600/FFEDD5/A66368?text=Foto+4';}"
+                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='rani6.jpg';}else{this.src='https://placehold.co/800x600/FFEDD5/A66368?text=Foto+4';}"
                  class="gallery-img w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
           </div>
           <div class="mt-4 px-1 text-center">
@@ -315,7 +315,7 @@
             <img src="rani5.jpeg"
                  alt="Foto Kamu 5"
                  loading="lazy"
-                 onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='foto5.jpg';}else{this.src='https://placehold.co/800x600/FCE7F3/A66368?text=Foto+5';}"
+                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='rani5.jpg';}else{this.src='https://placehold.co/800x600/FCE7F3/A66368?text=Foto+5';}"
                  class="gallery-img w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
           </div>
           <div class="mt-4 px-1 text-center">
@@ -331,7 +331,7 @@
             <img src="rani8.jpeg"
                  alt="Foto Kamu 6"
                  loading="lazy"
-                 onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='foto6.jpg';}else{this.src='https://placehold.co/800x600/FDF2F8/A66368?text=Foto+6';}"
+                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='rani8.jpg';}else{this.src='https://placehold.co/800x600/FDF2F8/A66368?text=Foto+6';}"
                  class="gallery-img w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
           </div>
           <div class="mt-4 px-1 text-center">
@@ -615,6 +615,7 @@
 
     async function startMusic() {
       try {
+        if (typeof Tone === 'undefined') return;
         await Tone.start();
         if (!synth) {
           synth = new Tone.PolySynth(Tone.Synth, {
@@ -635,11 +636,12 @@
         isMusicPlaying = true;
         updateMusicUI();
       } catch (e) {
-        console.log('Audio tidak dapat diputar otomatis:', e);
+        console.log('Audio dilewati:', e);
       }
     }
 
     function toggleMusic() {
+      if (typeof Tone === 'undefined') return;
       if (!isMusicPlaying) {
         startMusic();
       } else {
@@ -671,4 +673,98 @@
       }, 700);
       mainContent.classList.remove('opacity-0');
       musicBtn.classList.remove('hidden');
-      musicBtn.classList.add('inline-flex
+      musicBtn.classList.add('inline-flex');
+      launchConfetti(140);
+      startMusic();
+    });
+
+    // 5. ANIMASI SCROLL REVEAL
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 6. TIUP LILIN & NYALAKAN LAGI
+    const blowBtn = document.getElementById('blow-candle-btn');
+    const relightBtn = document.getElementById('relight-btn');
+    const wishMessage = document.getElementById('wish-message');
+    const flames = document.querySelectorAll('.candle-flame');
+    const smokes = document.querySelectorAll('.candle-smoke');
+
+    blowBtn.addEventListener('click', () => {
+      flames.forEach((flame) => flame.classList.add('blown-out'));
+      smokes.forEach((smoke) => {
+        smoke.classList.remove('active');
+        void smoke.offsetWidth;
+        smoke.classList.add('active');
+      });
+      blowBtn.classList.add('hidden');
+      wishMessage.classList.remove('hidden');
+      launchConfetti(160);
+    });
+
+    relightBtn.addEventListener('click', () => {
+      flames.forEach((flame) => flame.classList.remove('blown-out'));
+      smokes.forEach((smoke) => smoke.classList.remove('active'));
+      wishMessage.classList.add('hidden');
+      blowBtn.classList.remove('hidden');
+    });
+
+    // 7. LIGHTBOX GALERI FOTO
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxDate = document.getElementById('lightbox-date');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+
+    const galleryImgs = document.querySelectorAll('.gallery-img');
+    const galleryCaptions = document.querySelectorAll('.gallery-caption');
+    const galleryDates = document.querySelectorAll('.gallery-date');
+    let currentPhotoIndex = 0;
+
+    function updateLightbox(index) {
+      currentPhotoIndex = (index + galleryImgs.length) % galleryImgs.length;
+      lightboxImg.src = galleryImgs[currentPhotoIndex].currentSrc || galleryImgs[currentPhotoIndex].src;
+      lightboxImg.alt = galleryImgs[currentPhotoIndex].alt;
+      lightboxCaption.textContent = galleryCaptions[currentPhotoIndex].textContent;
+      lightboxDate.textContent = galleryDates[currentPhotoIndex].textContent;
+    }
+
+    window.openLightbox = function(index) {
+      updateLightbox(index);
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => updateLightbox(currentPhotoIndex - 1));
+    lightboxNext.addEventListener('click', () => updateLightbox(currentPhotoIndex + 1));
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightboxModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') updateLightbox(currentPhotoIndex - 1);
+      if (e.key === 'ArrowRight') updateLightbox(currentPhotoIndex + 1);
+    });
+  </script>
+</body>
+</html>
