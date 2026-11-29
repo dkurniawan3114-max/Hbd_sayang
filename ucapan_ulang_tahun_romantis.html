@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, Sayang! ❤️</title>
+
+  <!-- Google Fonts: Playfair Display (Elegan), Plus Jakarta Sans (Modern), Caveat (Tulisan Tangan Polaroid) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js untuk efek suara lembut / kotak musik (tanpa file audio eksternal) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Konfigurasi Warna & Font Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF9',
+            blush: '#FFF0F3',
+            softpink: '#FDE2E8',
+            rosegold: '#C88A8E',
+            rosegoldDark: '#A66368',
+            warmtext: '#4A3639',
+            mutedtext: '#7D6367',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          boxShadow: {
+            'soft': '0 10px 35px -10px rgba(183, 110, 121, 0.18)',
+            'polaroid': '0 12px 28px -6px rgba(74, 54, 57, 0.14), 0 4px 10px -2px rgba(74, 54, 57, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Gaya Dasar & Latar Belakang Lembut */
+    body {
+      background-color: #FFFDF9;
+      color: #4A3639;
+      overflow-x: hidden;
+    }
+
+    /* Efek Hati Melayang di Latar Belakang */
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(var(--drift, 30px)) rotate(var(--rot, 25deg)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Animasi Denyut Halus untuk Amplop & Tombol */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-gentle-float {
+      animation: gentleFloat 3.2s ease-in-out infinite;
+    }
+
+    /* Efek Kartu Polaroid */
+    .polaroid-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .polaroid-card:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.02) !important;
+      box-shadow: 0 22px 40px -10px rgba(166, 99, 104, 0.25);
+      z-index: 10;
+    }
+
+    /* Animasi Api Lilin Berkelap-kelip */
+    @keyframes flicker {
+      0%, 100% {
+        transform: scale(1) rotate(-1.5deg);
+        opacity: 1;
+      }
+      25% {
+        transform: scale(1.06, 0.96) rotate(1.5deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: scale(0.95, 1.07) rotate(-1deg);
+        opacity: 1;
+      }
+      75% {
+        transform: scale(1.04, 0.98) rotate(2deg);
+        opacity: 0.92;
+      }
+    }
+
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flicker 0.9s infinite ease-in-out;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .candle-flame.blown-out {
+      opacity: 0;
+      transform: scale(0) translateY(-6px);
+      animation: none;
+    }
+
+    /* Animasi Asap Halus Setelah Lilin Ditiup */
+    @keyframes smokeRise {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6);
+      }
+      30% {
+        opacity: 0.65;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-32px) translateX(6px) scale(1.6);
+      }
+    }
+
+    .candle-smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle-smoke.active {
+      animation: smokeRise 1.8s ease-out forwards;
+    }
+
+    /* Efek Muncul Halus Saat Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tekstur Garis Kertas Surat Halus */
+    .letter-paper {
+      background-image: linear-gradient(rgba(200, 138, 142, 0.08) 1px, transparent 1px);
+      background-size: 100% 2.1rem;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-softpink selection:text-warmtext">
+
+  <!-- Canvas Konfeti (Full Screen, Responsif, Tidak Menghalangi Klik) -->
+  <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Kontainer Hati Melayang di Latar Belakang -->
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. LAYAR PEMBUKA (WELCOME OVERLAY)                                    -->
+  <!-- ===================================================================== -->
+  <div id="welcome-overlay"
+       class="fixed inset-0 z-40 flex items-center justify-center p-5 bg-gradient-to-br from-[#FFF0F3] via-[#FFFDF9] to-[#FDE8EC] transition-all duration-700">
+    <!-- Dekorasi Cahaya Pastel -->
+    <div class="absolute top-10 left-10 w-56 h-56 bg-pink-200/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-64 h-64 bg-amber-100/60 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative w-full max-w-md bg-white/85 backdrop-blur-md border border-rose-200/70 rounded-3xl p-8 sm:p-10 text-center shadow-soft">
+      <!-- Ikon Amplop Surat Romantis -->
+      <div class="animate-gentle-float mx-auto mb-6 w-24 h-24 rounded-full bg-gradient-to-br from-softpink to-rose-100 flex items-center justify-center shadow-inner border border-rose-200/60">
+        <svg class="w-12 h-12 text-rosegoldDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+          <path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          <path d="M12 12.5c-.8-1-2.5-.8-2.5.6 0 1.2 2.5 2.7 2.5 2.7s2.5-1.5 2.5-2.7c0-1.4-1.7-1.6-2.5-.6z" fill="#E17A87" stroke="none"></path>
+        </svg>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold mb-2">
+        Ada Pesan Spesial Untukmu
+      </p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-warmtext mb-3">
+        Hai, Sayang! ✨
+      </h1>
+      <p class="text-sm sm:text-base text-mutedtext leading-relaxed mb-8">
+        Hari ini adalah hari yang paling istimewa. Aku sudah menyiapkan sesuatu yang kecil namun penuh cinta khusus untukmu.
+      </p>
+
+      <!-- Tombol Buka Kejutan -->
+      <button id="open-surprise-btn"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#D48A92] to-[#B76E79] hover:from-[#C77982] hover:to-[#A65C67] text-white font-semibold text-base shadow-lg shadow-rose-300/50 transition-all duration-300 active:scale-95 focus:outline-none focus:ring-4 focus:ring-rose-200">
+        <span>Buka Kejutan 🎁</span>
+      </button>
+
+      <p class="mt-5 text-xs text-mutedtext/70">
+        Tip: Nyalakan volume HP-mu untuk melodi lembut 🎵
+      </p>
+    </div>
+  </div>
+
+  <!-- Tombol Musik Mengambang (Pojok Kanan Bawah) -->
+  <button id="music-toggle-btn"
+          type="button"
+          aria-label="Putar atau hentikan musik lembut"
+          class="fixed bottom-5 right-5 z-30 hidden items-center gap-2 px-4 py-3 rounded-full bg-white/90 backdrop-blur-md border border-rose-200 text-rosegoldDark shadow-soft hover:bg-softpink transition-all active:scale-95 text-sm font-medium">
+    <span id="music-icon">🎵</span>
+    <span id="music-label" class="hidden sm:inline">Melodi Aktif</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN UTAMA                                                         -->
+  <!-- ===================================================================== -->
+  <main id="main-content" class="relative z-10 opacity-0 transition-opacity duration-1000">
+
+    <!-- =================================================================== -->
+    <!-- 2. HEADER UCAPAN ULANG TAHUN                                        -->
+    <!-- =================================================================== -->
+    <header class="relative min-h-[88vh] flex flex-col items-center justify-center text-center px-5 py-20 overflow-hidden">
+      <!-- Dekorasi Lingkaran Pastel -->
+      <div class="absolute -top-20 -left-20 w-72 h-72 bg-softpink/70 rounded-full blur-3xl -z-10"></div>
+      <div class="absolute top-1/3 -right-24 w-80 h-80 bg-amber-100/60 rounded-full blur-3xl -z-10"></div>
+
+      <div class="max-w-3xl mx-auto">
+        <!-- Badge Tanggal (Silakan edit tanggal ulang tahun pacarmu di sini) -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-rose-200/80 text-rosegoldDark text-xs sm:text-sm font-medium shadow-sm mb-6">
+          <span>✨</span>
+          <span>Hari Istimewamu • 2026</span>
+          <span>✨</span>
+        </div>
+
+        <!-- Judul Utama -->
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-warmtext leading-tight mb-5">
+          Selamat Ulang Tahun,<br />
+          <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-[#C87A84] via-[#D9958F] to-[#B76E79]">
+            Sayang!
+          </span>
+        </h1>
+
+        <!-- Sub-ucapan Manis -->
+        <p class="text-base sm:text-lg text-mutedtext max-w-xl mx-auto leading-relaxed mb-10">
+          Terima kasih sudah hadir di dunia ini dan membuat setiap hariku terasa jauh lebih indah, hangat, dan penuh tawa. Semoga semua hal baik selalu memelukmu erat.
+        </p>
+
+        <!-- Tombol Navigasi Cepat -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a href="#galeri"
+             class="px-6 py-3.5 rounded-full bg-rosegoldDark hover:bg-[#935358] text-white font-medium text-sm sm:text-base shadow-md shadow-rose-200 transition-all active:scale-95">
+            Lihat Kenangan Kita 📸
+          </a>
+          <a href="#surat"
+             class="px-6 py-3.5 rounded-full bg-white/90 hover:bg-softpink text-warmtext border border-rose-200 font-medium text-sm sm:text-base shadow-sm transition-all active:scale-95">
+            Baca Surat Untukmu 💌
+          </a>
+        </div>
+      </div>
+
+      <!-- Indikator Scroll Halus -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-rosegold/70 animate-bounce">
+        <span class="text-xs mb-1">Gulir ke bawah</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 3. GALERI FOTO KENANGAN ("KENANGAN MANIS KITA")                     -->
+    <!-- =================================================================== -->
+    <section id="galeri" class="py-16 sm:py-24 px-5 max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">Album Polaroid</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-warmtext mt-2 mb-4">
+          Kenangan Manis Kita
+        </h2>
+        <p class="text-sm sm:text-base text-mutedtext">
+          Setiap foto menyimpan cerita, tawa, dan rasa syukurku bisa berjalan bersamamu. Klik foto mana saja untuk melihatnya lebih dekat.
+        </p>
+      </div>
+
+      <!--
+        =====================================================================
+        PANDUAN MENGGANTI FOTO SAAT UPLOAD KE GITHUB:
+        1. Buat folder bernama "images" di repository GitHub kamu (sejajar dengan index.html).
+        2. Upload 6 foto kalian ke dalam folder tersebut, beri nama:
+           foto1.jpg, foto2.jpg, foto3.jpg, foto4.jpg, foto5.jpg, foto6.jpg
+        3. Ganti link di dalam atribut src="..." pada setiap tag <img> di bawah ini
+           menjadi: src="images/foto1.jpg" (dan seterusnya).
+        4. Kamu juga bebas mengubah teks caption dan tanggalnya!
+        =====================================================================
+      -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+
+        <!-- FOTO 1 -->
+        <article class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-polaroid border border-rose-100/80 cursor-pointer -rotate-1"
+                 onclick="openLightbox(0)">
+          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-softpink">
+            <!-- GANTI FOTO 1: Ubah src menjadi "images/foto1.jpg" setelah upload foto ke GitHub -->
+            <img src="https://placehold.co/800x600/FCE7F3/A66368?text=Foto+Kenangan+1+%E2%9D%A4%EF%B8%8F"
+                 alt="Pertama Kali Kita Jalan Bareng"
+                 loading="lazy"
+                 onerror="this.src='https://placehold.co/800x600/FDE2E8/A66368?text=Foto+1'"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+          </div>
+          <div class="mt-4 px-1 text-center">
+            <p class="font-hand text-2xl text-warmtext leading-snug">Senyum favoritku di seluruh dunia</p>
+            <p class="text-xs text-rosegold mt-1 font-medium">14 Februari 2025</p>
+          </div>
+        </article>
+
+        <!-- FOTO 2 -->
+        <article class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-polaroid border border-rose-100/80 cursor-pointer rotate-1"
+                 onclick="openLightbox(1)">
+          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-softpink">
+            <!-- GANTI FOTO 2: Ubah src menjadi "images/foto2.jpg" setelah upload foto ke GitHub -->
+            <img src="https://placehold.co/800x600/FEF3C7/A66368?text=Foto+Kenangan+2+%E2%9C%A8"
+                 alt="Kopi Sore Berdua"
+                 loading="lazy"
+                 onerror="this.src='https://placehold.co/800x600/FEF3C7/A66368?text=Foto+2'"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+          </div>
+          <div class="mt-4 px-1 text-center">
+            <p class="font-hand text-2xl text-warmtext leading-snug">Ngopi sore & obrolan tanpa ujung</p>
+            <p class="text-xs text-rosegold mt-1 font-medium">20 April 2025</p>
+          </div>
+        </article>
+
+        <!-- FOTO 3 -->
+        <article class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-polaroid border border-rose-100/80 cursor-pointer -rotate-2"
+                 onclick="openLightbox(2)">
+          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-softpink">
+            <!-- GANTI FOTO 3: Ubah src menjadi "images/foto3.jpg" setelah upload foto ke GitHub -->
+            <img src="https://placehold.co/800x600/FDE2E8/A66368?text=Foto+Kenangan+3+%F0%9F%8C%B8"
+                 alt="Jalan-jalan Akhir Pekan"
+                 loading="lazy"
+                 onerror="this.src='https://placehold.co/800x600/FDE2E8/A66368?text=Foto+3'"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+          </div>
+          <div class="mt-4 px-1 text-center">
+            <p class="font-hand text-2xl text-warmtext leading-snug">Tawa lepas yang selalu kurindukan</p>
+            <p class="text-xs text-rosegold mt-1 font-medium">12 Juli 2025</p>
+          </div>
+        </article>
+
+        <!-- FOTO 4 -->
+        <article class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-polaroid border border-rose-100/80 cursor-pointer rotate-2"
+                 onclick="openLightbox(3)">
+          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-softpink">
+            <!-- GANTI FOTO 4: Ubah src menjadi "images/foto4.jpg" setelah upload foto ke GitHub -->
+            <img src="https://placehold.co/800x600/FFEDD5/A66368?text=Foto+Kenangan+4+%F0%9F%8C%85"
+                 alt="Menikmati Senja Bersama"
+                 loading="lazy"
+                 onerror="this.src='https://placehold.co/800x600/FFEDD5/A66368?text=Foto+4'"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+          </div>
+          <div class="mt-4 px-1 text-center">
+            <p class="font-hand text-2xl text-warmtext leading-snug">Senja terindah selalu bersamamu</p>
+            <p class="text-xs text-rosegold mt-1 font-medium">03 September 2025</p>
+          </div>
+        </article>
+
+        <!-- FOTO 5 -->
+        <article class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-polaroid border border-rose-100/80 cursor-pointer -rotate-1"
+                 onclick="openLightbox(4)">
+          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-softpink">
+            <!-- GANTI FOTO 5: Ubah src menjadi "images/foto5.jpg" setelah upload foto ke GitHub -->
+            <img src="https://placehold.co/800x600/FCE7F3/A66368?text=Foto+Kenangan+5+%F0%9F%92%95"
+                 alt="Makan Malam Romantis"
+                 loading="lazy"
+                 onerror="this.src='https://placehold.co/800x600/FCE7F3/A66368?text=Foto+5'"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+          </div>
+          <div class="mt-4 px-1 text-center">
+            <p class="font-hand text-2xl text-warmtext leading-snug">Makan malam sederhana tapi penuh cinta</p>
+            <p class="text-xs text-rosegold mt-1 font-medium">18 Desember 2025</p>
+          </div>
+        </article>
+
+        <!-- FOTO 6 -->
+        <article class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-polaroid border border-rose-100/80 cursor-pointer rotate-1"
+                 onclick="openLightbox(5)">
+          <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-softpink">
+            <!-- GANTI FOTO 6: Ubah src menjadi "images/foto6.jpg" setelah upload foto ke GitHub -->
+            <img src="https://placehold.co/800x600/FDF2F8/A66368?text=Foto+Kenangan+6+%F0%9F%A5%B0"
+                 alt="Momen Terbaik Kita"
+                 loading="lazy"
+                 onerror="this.src='https://placehold.co/800x600/FDF2F8/A66368?text=Foto+6'"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+          </div>
+          <div class="mt-4 px-1 text-center">
+            <p class="font-hand text-2xl text-warmtext leading-snug">Selalu jadi rumah ternyaman untuk pulang</p>
+            <p class="text-xs text-rosegold mt-1 font-medium">2026 • Dan Selamanya</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SURAT UCAPAN ("PESAN KHUSUS UNTUKMU")                            -->
+    <!-- =================================================================== -->
+    <section id="surat" class="py-16 sm:py-24 px-5 max-w-3xl mx-auto reveal">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">Dari Hatiku Untukmu</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-warmtext mt-2">
+          Pesan Khusus Untukmu
+        </h2>
+      </div>
+
+      <!-- Kartu Surat Bergaya Kertas Hangat -->
+      <div class="relative bg-[#FFFBF5] border border-rose-200/80 rounded-3xl p-7 sm:p-12 shadow-soft overflow-hidden">
+        <!-- Aksen Segel Lilin (Wax Seal) di Pojok Kanan Atas -->
+        <div class="absolute top-6 right-6 w-12 h-12 rounded-full bg-gradient-to-br from-[#D98890] to-[#A6565E] flex items-center justify-center text-white shadow-md rotate-12 opacity-90" aria-hidden="true">
+          <span class="text-lg">❤️</span>
+        </div>
+
+        <!-- Isi Surat (SILAKAN EDIT TEKS DI BAWAH INI SESUAI PERASAANMU) -->
+        <div class="letter-paper space-y-5 text-warmtext/90 text-base sm:text-lg leading-[2.1rem] pt-2">
+          <p class="font-serif text-xl sm:text-2xl font-semibold text-rosegoldDark">
+            Untuk Sayangku Tercinta,
+          </p>
+
+          <p>
+            Selamat ulang tahun ya! Di hari yang spesial ini, aku cuma ingin kamu tahu betapa bersyukurnya aku memiliki kamu di hidupku. Kamu bukan cuma pasangan yang luar biasa, tapi juga sahabat terbaik, tempat cerita paling nyaman, dan alasan di balik banyak senyumku setiap hari.
+          </p>
+
+          <p>
+            Terima kasih sudah selalu sabar, perhatian, dan menerima aku apa adanya. Aku kagum melihat bagaimana kamu terus bertumbuh menjadi pribadi yang hebat, lembut, dan kuat.
+          </p>
+
+          <p>
+            Di usiamu yang baru ini, aku berdoa semoga kamu selalu diberikan kesehatan, kebahagiaan yang tak pernah habis, langkah yang dimudahkan dalam setiap mimpimu, dan hati yang selalu tenang. Apa pun yang terjadi nanti, aku ingin terus ada di sampingmu—merayakan setiap keberhasilanmu dan memelukmu saat hari terasa berat.
+          </p>
+
+          <p>
+            Tetaplah menjadi dirimu yang manis dan penuh cahaya. Aku sayang kamu, hari ini, besok, dan seterusnya.
+          </p>
+
+          <div class="pt-4">
+            <p class="text-mutedtext text-base">Dengan seluruh cinta,</p>
+            <!-- GANTI NAMA KAMU DI SINI -->
+            <p class="font-hand text-3xl sm:text-4xl text-rosegoldDark font-bold mt-1">
+              Pacarmu yang selalu menyayangimu ❤️
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. FITUR INTERAKTIF: TIUP LILIN & BUAT HARAPAN                      -->
+    <!-- =================================================================== -->
+    <section id="kue" class="py-16 sm:py-24 px-5 max-w-3xl mx-auto text-center reveal">
+      <div class="bg-gradient-to-b from-white to-[#FFF3F6] border border-rose-200/70 rounded-3xl p-8 sm:p-12 shadow-soft">
+        <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">Momen Spesial</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-warmtext mt-2 mb-3">
+          Tiup Lilin & Buat Harapan
+        </h2>
+        <p class="text-sm sm:text-base text-mutedtext max-w-md mx-auto mb-8">
+          Pejamkan matamu sebentar, ucapkan harapan terbaikmu dalam hati, lalu klik tombol di bawah untuk meniup lilinnya!
+        </p>
+
+        <!-- Ilustrasi Kue Ulang Tahun SVG -->
+        <div class="relative mx-auto w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center mb-6">
+          <svg viewBox="0 0 260 260" class="w-full h-full drop-shadow-md" role="img" aria-label="Ilustrasi Kue Ulang Tahun dengan Lilin">
+            <!-- Piring Kue -->
+            <ellipse cx="130" cy="222" rx="95" ry="15" fill="#F3E3E5" />
+            <ellipse cx="130" cy="219" rx="86" ry="11" fill="#FFFFFF" />
+
+            <!-- Lapisan Bawah Kue -->
+            <rect x="52" y="152" width="156" height="66" rx="14" fill="#F9C6D0" />
+            <path d="M52 168 Q68 182 84 168 T116 168 T148 168 T180 168 T208 168 L208 158 Q208 152 198 152 L62 152 Q52 152 52 158 Z" fill="#FFFDF9" />
+            <!-- Hiasan Titik Krim -->
+            <circle cx="72" cy="196" r="4" fill="#FFFDF9" opacity="0.85" />
+            <circle cx="101" cy="196" r="4" fill="#FFFDF9" opacity="0.85" />
+            <circle cx="130" cy="196" r="4" fill="#FFFDF9" opacity="0.85" />
+            <circle cx="159" cy="196" r="4" fill="#FFFDF9" opacity="0.85" />
+            <circle cx="188" cy="196" r="4" fill="#FFFDF9" opacity="0.85" />
+
+            <!-- Lapisan Atas Kue -->
+            <rect x="74" y="106" width="112" height="50" rx="12" fill="#F4A5B5" />
+            <path d="M74 120 Q88 133 102 120 T130 120 T158 120 T186 120 L186 112 Q186 106 176 106 L84 106 Q74 106 74 112 Z" fill="#FFFDF9" />
+
+            <!-- Hiasan Stroberi Kecil -->
+            <circle cx="96" cy="105" r="5" fill="#E05A6D" />
+            <circle cx="164" cy="105" r="5" fill="#E05A6D" />
+
+            <!-- LILIN 1 (Kiri) -->
+            <g>
+              <rect x="96" y="70" width="10" height="36" rx="4" fill="#FCE7F3" stroke="#E8B4B8" stroke-width="1.5" />
+              <line x1="101" y1="65" x2="101" y2="70" stroke="#4A3639" stroke-width="2" stroke-linecap="round" />
+              <!-- Api Lilin 1 -->
+              <g class="candle-flame" style="transform-origin: 101px 65px;">
+                <path d="M101 41 C107 51 108 58 101 65 C94 58 95 51 101 41 Z" fill="#FFB703" />
+                <path d="M101 49 C104 55 104 59 101 63 C98 59 98 55 101 49 Z" fill="#FFF3B0" />
+              </g>
+              <!-- Asap Lilin 1 -->
+              <circle class="candle-smoke" cx="101" cy="58" r="5" fill="#D6C7C9" />
+            </g>
+
+            <!-- LILIN 2 (Tengah - Sedikit Lebih Tinggi) -->
+            <g>
+              <rect x="125" y="62" width="10" height="44" rx="4" fill="#FEF3C7" stroke="#E5C07B" stroke-width="1.5" />
+              <line x1="130" y1="57" x2="130" y2="62" stroke="#4A3639" stroke-width="2" stroke-linecap="round" />
+              <!-- Api Lilin 2 -->
+              <g class="candle-flame" style="transform-origin: 130px 57px;">
+                <path d="M130 31 C137 42 138 50 130 57 C122 50 123 42 130 31 Z" fill="#FB8500" />
+                <path d="M130 40 C134 47 134 51 130 55 C126 51 126 47 130 40 Z" fill="#FFF3B0" />
+              </g>
+              <!-- Asap Lilin 2 -->
+              <circle class="candle-smoke" cx="130" cy="50" r="6" fill="#D6C7C9" />
+            </g>
+
+            <!-- LILIN 3 (Kanan) -->
+            <g>
+              <rect x="154" y="70" width="10" height="36" rx="4" fill="#FCE7F3" stroke="#E8B4B8" stroke-width="1.5" />
+              <line x1="159" y1="65" x2="159" y2="70" stroke="#4A3639" stroke-width="2" stroke-linecap="round" />
+              <!-- Api Lilin 3 -->
+              <g class="candle-flame" style="transform-origin: 159px 65px;">
+                <path d="M159 41 C165 51 166 58 159 65 C152 58 153 51 159 41 Z" fill="#FFB703" />
+                <path d="M159 49 C162 55 162 59 159 63 C156 59 156 55 159 49 Z" fill="#FFF3B0" />
+              </g>
+              <!-- Asap Lilin 3 -->
+              <circle class="candle-smoke" cx="159" cy="58" r="5" fill="#D6C7C9" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Tombol Tiup Lilin -->
+        <div class="flex justify-center">
+          <button id="blow-candle-btn"
+                  type="button"
+                  class="px-8 py-4 rounded-full bg-gradient-to-r from-[#D48A92] to-[#B76E79] hover:from-[#C77982] hover:to-[#A65C67] text-white font-semibold text-base shadow-lg shadow-rose-300/50 transition-all duration-300 active:scale-95 focus:outline-none focus:ring-4 focus:ring-rose-200">
+            Tiup Lilin 🎂
+          </button>
+        </div>
+
+        <!-- Pesan Manis Setelah Lilin Ditiup -->
+        <div id="wish-message"
+             class="hidden mt-8 p-6 rounded-2xl bg-softpink/60 border border-rose-200 text-warmtext transition-all duration-500">
+          <p class="font-serif text-2xl font-bold text-rosegoldDark mb-2">
+            Yeay! Selamat Ulang Tahun, Sayang! 🎉✨
+          </p>
+          <p class="text-sm sm:text-base text-mutedtext leading-relaxed">
+            Semoga semua doa dan harapan yang baru saja kamu ucapkan dikabulkan satu per satu oleh Tuhan. Aku akan selalu mendukungmu dan menyayangimu setiap hari! ❤️
+          </p>
+          <button id="relight-btn"
+                  type="button"
+                  class="mt-4 text-xs font-medium text-rosegoldDark underline underline-offset-4 hover:text-warmtext transition-colors">
+            Nyalakan lilin lagi 🕯️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. FOOTER ROMANTIS                                                  -->
+    <!-- =================================================================== -->
+    <footer class="py-12 px-5 text-center border-t border-rose-100/80 bg-white/60">
+      <p class="font-serif text-lg text-warmtext mb-1">
+        Dibuat dengan penuh cinta ❤️
+      </p>
+      <p class="text-xs text-mutedtext/80">
+        Khusus untuk orang yang paling berarti dalam hidupku • 2026
+      </p>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL LIGHTBOX UNTUK MELIHAT FOTO LEBIH BESAR                         -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-warmtext/80 backdrop-blur-sm transition-opacity duration-300"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="lightbox-caption">
+
+    <!-- Tombol Tutup -->
+    <button id="lightbox-close"
+            type="button"
+            aria-label="Tutup foto"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition-colors">
+      &times;
+    </button>
+
+    <!-- Tombol Sebelumnya -->
+    <button id="lightbox-prev"
+            type="button"
+            aria-label="Foto sebelumnya"
+            class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-xl transition-colors">
+      &#10094;
+    </button>
+
+    <!-- Konten Foto Polaroid Besar -->
+    <div class="relative max-w-2xl w-full bg-white p-3 sm:p-4 pb-6 rounded-2xl shadow-2xl mx-8">
+      <div class="overflow-hidden rounded-xl bg-softpink max-h-[68vh] flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full max-h-[68vh] object-contain" />
+      </div>
+      <div class="mt-4 text-center px-2">
+        <p id="lightbox-caption" class="font-hand text-2xl sm:text-3xl text-warmtext"></p>
+        <p id="lightbox-date" class="text-xs sm:text-sm text-rosegold font-medium mt-1"></p>
+      </div>
+    </div>
+
+    <!-- Tombol Berikutnya -->
+    <button id="lightbox-next"
+            type="button"
+            aria-label="Foto berikutnya"
+            class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-xl transition-colors">
+      &#10095;
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT INTERNAL (KONFETI, LIGHTBOX, TIUP LILIN, HATI, MELODI)     -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. SISTEM KONFETI RESPONSIF (CANVAS)
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimationId = null;
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const confettiColors = ['#F472B6', '#F9A8D4', '#FDE68A', '#D4A373', '#E8B4B8', '#FFFFFF', '#FB7185'];
+
+    function launchConfetti(count = 130) {
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * confettiCanvas.height * 0.35 - 40,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 5 + 4,
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+          vx: (Math.random() - 0.5) * 6,
+          vy: Math.random() * 4 + 2.5,
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10,
+          opacity: 1
+        });
+      }
+      if (!confettiAnimationId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06; // gravitasi lembut
+        p.rotation += p.rotationSpeed;
+
+        if (p.y > confettiCanvas.height * 0.85) {
+          p.opacity -= 0.025;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+
+        if (p.opacity <= 0 || p.y > confettiCanvas.height + 30) {
+          confettiParticles.splice(i, 1);
+        }
+      }
+
+      if (confettiParticles.length > 0) {
+        confettiAnimationId = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiAnimationId = null;
+      }
+    }
+
+    // =========================================================================
+    // 2. MELODI KOTAK MUSIK LEMBUT (TONE.JS)
+    // =========================================================================
+    let musicPlaying = false;
+    let musicLoop = null;
+    let synth = null;
+
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const musicIcon = document.getElementById('music-icon');
+    const musicLabel = document.getElementById('music-label');
+
+    // Melodi "Happy Birthday" versi kotak musik yang lembut
+    const birthdayNotes = [
+      { note: 'C4', dur: '8n', time: 0 },
+      { note: 'C4', dur: '8n', time: 0.4 },
+      { note: 'D4', dur: '4n', time: 0.8 },
+      { note: 'C4', dur: '4n', time: 1.5 },
+      { note: 'F4', dur: '4n', time: 2.2 },
+      { note: 'E4', dur: '2n', time: 2.9 },
+
+      { note: 'C4', dur: '8n', time: 4.1 },
+      { note: 'C4', dur: '8n', time: 4.5 },
+      { note: 'D4', dur: '4n', time: 4.9 },
+      { note: 'C4', dur: '4n', time: 5.6 },
+      { note: 'G4', dur: '4n', time: 6.3 },
+      { note: 'F4', dur: '2n', time: 7.0 },
+
+      { note: 'C4', dur: '8n', time: 8.2 },
+      { note: 'C4', dur: '8n', time: 8.6 },
+      { note: 'C5', dur: '4n', time: 9.0 },
+      { note: 'A4', dur: '4n', time: 9.7 },
+      { note: 'F4', dur: '4n', time: 10.4 },
+      { note: 'E4', dur: '4n', time: 11.1 },
+      { note: 'D4', dur: '2n', time: 11.8 },
+
+      { note: 'Bb4', dur: '8n', time: 13.0 },
+      { note: 'Bb4', dur: '8n', time: 13.4 },
+      { note: 'A4', dur: '4n', time: 13.8 },
+      { note: 'F4', dur: '4n', time: 14.5 },
+      { note: 'G4', dur: '4n', time: 15.2 },
+      { note: 'F4', dur: '2n', time: 15.9 }
+    ];
+
+    async function startMusic() {
+      try {
+        if (typeof Tone === 'undefined') return;
+        await Tone.start();
+
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.05, decay: 0.3, sustain: 0.2, release: 1.2 },
+            volume: -14
+          }).toDestination();
+        }
+
+        if (musicLoop) {
+          musicLoop.dispose();
+        }
+
+        musicLoop = new Tone.Part((time, value) => {
+          synth.triggerAttackRelease(value.note, value.dur, time);
+        }, birthdayNotes);
+
+        musicLoop.loop = true;
+        musicLoop.loopEnd = 17.5;
+        musicLoop.start(0);
+        Tone.Transport.start();
+
+        musicPlaying = true;
+        updateMusicUI();
+      } catch (err) {
+        // Jika browser membatasi audio, website tetap berjalan normal
+        console.warn('Audio tidak dapat diputar otomatis:', err);
+      }
+    }
+
+    function stopMusic() {
+      try {
+        if (typeof Tone !== 'undefined') {
+          Tone.Transport.stop();
+        }
+        musicPlaying = false;
+        updateMusicUI();
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    function updateMusicUI() {
+      musicIcon.textContent = musicPlaying ? '🎵' : '🔇';
+      musicLabel.textContent = musicPlaying ? 'Melodi Aktif' : 'Putar Melodi';
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (musicPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    // =========================================================================
+    // 3. LAYAR PEMBUKA (WELCOME OVERLAY)
+    // =========================================================================
+    const welcomeOverlay = document.getElementById('welcome-overlay');
+    const openSurpriseBtn = document.getElementById('open-surprise-btn');
+    const mainContent = document.getElementById('main-content');
+
+    openSurpriseBtn.addEventListener('click', () => {
+      launchConfetti(150);
+      startMusic();
+
+      welcomeOverlay.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+      setTimeout(() => {
+        welcomeOverlay.style.display = 'none';
+      }, 700);
+
+      mainContent.classList.remove('opacity-0');
+      musicToggleBtn.classList.remove('hidden');
+      musicToggleBtn.classList.add('inline-flex');
+
+      // Mulai animasi hati melayang
+      startFloatingHearts();
+    });
+
+    // =========================================================================
+    // 4. ANIMASI HATI MELAYANG DI LATAR BELAKANG
+    // =========================================================================
+    const heartsContainer = document.getElementById('hearts-container');
+    let heartsInterval = null;
+
+    function createFloatingHeart() {
+      const heart = document.createElement('span');
+      const symbols = ['♡', '♥', '✿', '❤'];
+      heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      heart.className = 'floating-heart';
+
+      const size = Math.random() * 16 + 12;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 7 + 8;
+      const drift = (Math.random() - 0.5) * 80;
+      const rot = (Math.random() - 0.5) * 60;
+      const colors = ['#F472B6', '#E8B4B8', '#D4A373', '#F9A8D4'];
+
+      heart.style.left = `${left}vw`;
+      heart.style.fontSize = `${size}px`;
+      heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.animationDuration = `${duration}s`;
+      heart.style.setProperty('--drift', `${drift}px`);
+      heart.style.setProperty('--rot', `${rot}deg`);
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    function startFloatingHearts() {
+      if (heartsInterval) return;
+      for (let i = 0; i < 6; i++) {
+        setTimeout(createFloatingHeart, i * 400);
+      }
+      heartsInterval = setInterval(createFloatingHeart, 1300);
+    }
+
+    // =========================================================================
+    // 5. GALERI LIGHTBOX (POPUP FOTO)
+    // =========================================================================
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxDate = document.getElementById('lightbox-date');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+
+    let currentPhotoIndex = 0;
+
+    function getGalleryItems() {
+      const cards = document.querySelectorAll('#galeri article');
+      return Array.from(cards).map((card) => {
+        const img = card.querySelector('img');
+        const texts = card.querySelectorAll('p');
+        return {
+          src: img ? img.src : '',
+          alt: img ? img.alt : '',
+          caption: texts[0] ? texts[0].textContent : '',
+          date: texts[1] ? texts[1].textContent : ''
+        };
+      });
+    }
+
+    function updateLightboxContent(index) {
+      const items = getGalleryItems();
+      if (!items.length) return;
+      currentPhotoIndex = (index + items.length) % items.length;
+      const item = items[currentPhotoIndex];
+
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+      lightboxCaption.textContent = item.caption;
+      lightboxDate.textContent = item.date;
+    }
+
+    function openLightbox(index) {
+      updateLightboxContent(index);
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateLightboxContent(currentPhotoIndex - 1);
+    });
+    lightboxNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateLightboxContent(currentPhotoIndex + 1);
+    });
+
+    // Tutup jika klik area gelap di luar foto
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        closeLightbox();
+      }
+    });
+
+    // Navigasi keyboard untuk Lightbox
+    document.addEventListener('keydown', (e) => {
+      if (lightboxModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') updateLightboxContent(currentPhotoIndex - 1);
+      if (e.key === 'ArrowRight') updateLightboxContent(currentPhotoIndex + 1);
+    });
+
+    // =========================================================================
+    // 6. FITUR INTERAKTIF: TIUP LILIN & BUAT HARAPAN
+    // =========================================================================
+    const blowCandleBtn = document.getElementById('blow-candle-btn');
+    const relightBtn = document.getElementById('relight-btn');
+    const wishMessage = document.getElementById('wish-message');
+    const flames = document.querySelectorAll('.candle-flame');
+    const smokes = document.querySelectorAll('.candle-smoke');
+
+    blowCandleBtn.addEventListener('click', () => {
+      // Padamkan semua api lilin
+      flames.forEach((flame) => flame.classList.add('blown-out'));
+
+      // Munculkan asap lembut
+      smokes.forEach((smoke) => {
+        smoke.classList.remove('active');
+        void smoke.offsetWidth; // reset animasi
+        smoke.classList.add('active');
+      });
+
+      // Ledakkan konfeti meriah
+      launchConfetti(180);
+
+      // Sembunyikan tombol tiup & tampilkan pesan harapan
+      blowCandleBtn.classList.add('hidden');
+      wishMessage.classList.remove('hidden');
+
+      // Efek denting lembut saat lilin ditiup
+      try {
+        if (typeof Tone !== 'undefined' && synth) {
+          synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '2n');
+        }
+      } catch (err) {
+        // abaikan jika audio belum aktif
+      }
+    });
+
+    relightBtn.addEventListener('click', () => {
+      flames.forEach((flame) => flame.classList.remove('blown-out'));
+      smokes.forEach((smoke) => smoke.classList.remove('active'));
+      wishMessage.classList.add('hidden');
+      blowCandleBtn.classList.remove('hidden');
+    });
+
+    // =========================================================================
+    // 7. ANIMASI MUNCUL HALUS SAAT SCROLL (INTERSECTION OBSERVER)
+    // =========================================================================
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
